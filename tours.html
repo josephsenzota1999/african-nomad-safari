@@ -151,6 +151,9 @@
   <!-- FILTERS BAR -->
   <div class="filters-bar">
     <div class="container">
+      <div class="tour-search-row">
+        <input type="text" id="tour-search" class="tour-search-input" placeholder="Search safaris by name, park or style…" aria-label="Search safaris">
+      </div>
       <div class="filters-wrapper">
         <button class="filter-btn active" onclick="filterTours('all', this)">All Trips</button>
         <button class="filter-btn" onclick="filterTours('safari-camping', this)">Camping Safaris</button>
@@ -699,19 +702,23 @@
       const card = document.createElement('div');
       card.className = 'tour-card';
       card.setAttribute('data-category', item.category);
+      const duration = (item.title.match(/(\d+)\s*Days?/i) || [,''])[1];
+      const catLabel = { 'safari-camping': 'Camping', 'safari-midrange': 'Mid-Range', 'safari-luxury': 'Luxury', 'trekking': 'Trekking' }[item.category] || 'Safari';
       card.innerHTML = `
         <span class="tour-price-label">From ${item.price} <small>USD</small></span>
         <img loading="lazy" class="tour-card-bg" src="${item.image}" alt="${item.alt}">
         <div class="tour-card-content">
           <h3 class="tour-card-title">${item.title}</h3>
           <p class="tour-card-desc">${item.subtitle}</p>
+          <div class="tour-card-meta">${duration ? `<span>${duration} Days</span>` : ''}<span>${catLabel}</span></div>
           <div class="tour-card-arrow">&#8594;</div>
         </div>
         <div class="tour-card-overlay">
+          <h3 class="tour-overlay-title">Safari highlights</h3>
           <h3 class="tour-card-title">${item.title}</h3>
-          <h3 class="tour-overlay-title">${item.overlayTitle}</h3>
           <p class="tour-overlay-desc">${item.overlayDesc}</p>
-          <a href="${item.href}" class="tour-overlay-btn">View Details</a>
+          <div class="tour-card-meta light">${duration ? `<span>${duration} Days</span>` : ''}<span>From ${item.price} USD</span></div>
+          <a href="${item.href}" class="tour-overlay-btn">View Itinerary</a>
         </div>
       `;
       return card;
@@ -730,17 +737,23 @@
     }
 
     // Tour Filtering Logic
+    let activeCategory = 'all';
     function filterTours(category, btn) {
-      // Toggle active filter button class
-      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
+      if (btn) {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      }
+      activeCategory = category;
 
+      const q = (document.getElementById('tour-search')?.value || '').trim().toLowerCase();
       const cards = document.querySelectorAll('.tour-card');
       let visibleCount = 0;
 
       cards.forEach(card => {
         const cardCat = card.getAttribute('data-category');
-        if (category === 'all' || cardCat === category) {
+        const text = card.textContent.toLowerCase();
+        const matches = (category === 'all' || cardCat === category) && (!q || text.includes(q));
+        if (matches) {
           card.style.display = 'flex';
           visibleCount++;
         } else {
@@ -759,6 +772,7 @@
     // Read URL query parameters to set initial filter (useful when searching from hero banner)
     window.addEventListener('DOMContentLoaded', () => {
       renderTourCards();
+      document.getElementById('tour-search')?.addEventListener('input', () => filterTours(activeCategory, null));
       const urlParams = new URLSearchParams(window.location.search);
       const initialType = urlParams.get('type');
       if (initialType) {

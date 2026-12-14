@@ -534,24 +534,30 @@
         }
       } catch (error) {
         console.error('Error loading blogs:', error);
-        document.getElementById('blog-grid').innerHTML = '<p style="text-align: center; color: #bf5a37;">Error loading blog posts</p>';
+        document.getElementById('blog-grid').innerHTML = '<p style="text-align:center;color:var(--grey)">Error loading blog posts</p>';
       } finally {
         document.getElementById('blog-loading').style.display = 'none';
       }
     }
 
+    let blogPage = 0;
+    const BLOG_PER_PAGE = 6;
     function displayBlogs(blogs) {
       const grid = document.getElementById('blog-grid');
-      
+
       if (blogs.length === 0) {
         document.getElementById('blog-empty').style.display = 'block';
         grid.innerHTML = '';
+        document.getElementById('blog-pagination')?.remove();
         return;
       }
 
       document.getElementById('blog-empty').style.display = 'none';
-      grid.innerHTML = blogs.map(blog => `
-        <div class="blog-card" onclick="window.location.href='blog-detail.html?id=${blog.slug}'">
+      const pages = Math.max(1, Math.ceil(blogs.length / BLOG_PER_PAGE));
+      if (blogPage >= pages) blogPage = 0;
+      const shown = blogs.slice(blogPage * BLOG_PER_PAGE, blogPage * BLOG_PER_PAGE + BLOG_PER_PAGE);
+      grid.innerHTML = shown.map((blog, idx) => `
+        <div class="blog-card${idx === 0 && blogPage === 0 ? ' featured' : ''}" onclick="window.location.href='blog-detail.html?id=${blog.slug}'">
           <div class="blog-card-image">
             <img src="${blog.image || 'images/hero_safari.png'}" alt="${blog.title}" onerror="this.onerror=null;this.src='images/hero_safari.png';">
             <span class="blog-card-category">${blog.category || 'Safari'}</span>
@@ -577,6 +583,22 @@
           </div>
         </div>
       `).join('');
+      document.getElementById('blog-pagination')?.remove();
+      if (pages > 1) {
+        const nav = document.createElement('div');
+        nav.id = 'blog-pagination';
+        nav.className = 'blog-pagination';
+        nav.innerHTML = `
+          <button class="blog-page-btn" ${blogPage === 0 ? 'disabled' : ''} data-go="${blogPage - 1}">← Previous</button>
+          <span class="blog-page-info">Page ${blogPage + 1} of ${pages}</span>
+          <button class="blog-page-btn" ${blogPage === pages - 1 ? 'disabled' : ''} data-go="${blogPage + 1}">Next →</button>`;
+        grid.after(nav);
+        nav.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+          blogPage = Number(b.dataset.go);
+          displayBlogs(blogs);
+          grid.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }));
+      }
     }
 
     function filterBlogs(category) {
