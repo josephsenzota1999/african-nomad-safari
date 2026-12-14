@@ -15,7 +15,7 @@
     ["Nyerere National Park", "nyerere", 5, "Watch hippos from the Rufiji River."],
   ];
   const logo =
-      '<a href="index.html"><img class="mark" src="field/logo.png" alt="Wild African Nomad"></a>',
+      '<a href="index.html"><img class="mark" src="field/logo-green.png" alt="Wild African Nomad"></a>',
     link = ([name, path]) => `<a href="${path}.html">${name}</a>`,
     plan = '<button class="gold" data-plan>Plan Your Safari <span>↗</span></button>',
     photo = (i) => `<img loading="lazy" src="field/${i}.webp" alt="">`;
