@@ -326,6 +326,7 @@
     box.showModal();
     show(0);
   });
+  if (typeof fetch === "function")
   fetch("/api/requests/status")
     .then((r) => (r.ok ? r.json() : null))
     .then((data) => {
