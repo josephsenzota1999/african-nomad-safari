@@ -1326,3 +1326,7 @@ body{overflow-x:hidden}
 /* logo-matched display weights (Playfair) */
 .cinema h1,.cover h1,.page-banner h1,.detail-hero h1,.destination-hero h1,.ts-jumbotron h1,.blog-detail-title{font-weight:700}
 .collection-hero h2,.story-band h2,.plan-band h2,.section-header h2,.faq-wrap h2,.coast-card h3{font-weight:600}
+
+/* route stage variants (new hub pages) */
+.route-cards.two{grid-template-columns:repeat(2,1fr)}
+@media (max-width:900px){.route-cards,.route-cards.two{grid-template-columns:1fr}}
