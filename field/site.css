@@ -1330,3 +1330,24 @@ body{overflow-x:hidden}
 /* route stage variants (new hub pages) */
 .route-cards.two{grid-template-columns:repeat(2,1fr)}
 @media (max-width:900px){.route-cards,.route-cards.two{grid-template-columns:1fr}}
+
+/* floating contact actions (WhatsApp + phone) */
+.float-actions{
+  position:fixed;right:clamp(14px,2vw,24px);bottom:clamp(14px,2vw,24px);
+  z-index:1200;display:flex;flex-direction:column;gap:12px;
+}
+.float-btn{
+  width:56px;height:56px;border-radius:50%;display:grid;place-items:center;
+  box-shadow:0 10px 28px rgba(20,32,26,.30);
+  transition:transform .25s var(--ease),box-shadow .25s var(--ease);
+}
+.float-btn svg{width:27px;height:27px;fill:#fff;display:block}
+.float-wa{background:#25d366}
+.float-tel{background:var(--green)}
+.float-btn:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(20,32,26,.36)}
+@media (max-width:760px){
+  .float-btn{width:52px;height:52px}
+  .float-btn svg{width:25px;height:25px}
+  body:has(#mobileBook) .float-actions{bottom:calc(88px + env(safe-area-inset-bottom))}
+}
+@media (prefers-reduced-motion:reduce){.float-btn{transition:none}}
