@@ -236,3 +236,12 @@ Your professional African Nomad Safari blog is now running.
 **Happy blogging! 🌍✈️🦁**
 
 For more details, see `README.md`
+
+## Safari enquiry launch checklist
+
+- Use Node.js 22 and run `npm install` and `npm test`. Tests use an in-memory stand-in, not the live database.
+- For visual review only: `STATIC_PREVIEW=1 npm start`. This disables the API and uses the WhatsApp handoff. No messages are sent automatically.
+- For launch, unset `STATIC_PREVIEW`. Configure `MONGO_URI`, `ADMIN_USERNAME`, `ADMIN_PASSWORD` and `SESSION_SECRET` privately in the hosting environment. Restart with `npm start`. MongoDB must allow the application to create indexes and read/write `african_nomad_safari`.
+- Check `/api/requests/status` returns `{"available":true}`. This checks connectivity, not write permissions. Reload the homepage after the database is ready.
+- With approval, submit a clearly labeled test enquiry and newsletter request using company-controlled contact details. Check each appears once in `/admin` → Safari enquiries & newsletter requests → Load requests. Remove test records after verification. Staff must review this inbox; it does not send emails or subscribe addresses to an external mailing service.
+- In staging, verify that unavailable storage leaves WhatsApp accessible and never confirms a failed submission. If the database was missing at startup, set `MONGO_URI` and restart. Failed initial connections retry every 30 seconds.

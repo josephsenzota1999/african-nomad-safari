@@ -5,7 +5,7 @@ const multer = require('multer');
 const router = express.Router();
 const { getDB } = require('../config/db');
 
-const imageDirectory = path.join(__dirname, '..', 'african-nomad-safari', 'images');
+const imageDirectory = path.join(__dirname, '..', 'images');
 const upload = multer({
   storage: multer.diskStorage({
     destination: imageDirectory,
@@ -259,4 +259,47 @@ router.delete('/blogs/:slug', requireAdmin, async (req, res) => {
   }
 });
 
+
+// Public submissions are write-only. Staff review them in the existing admin panel.
+router.get('/requests/status', async (req,res) => {
+  res.set('Cache-Control', 'no-store');
+  try {
+    await getDB().command({ ping: 1 }, { timeoutMS: 2500 });
+    res.json({ available: true });
+  } catch {
+    res.status(503).json({ available: false });
+  }
+});
+
+router.post('/requests', async (req, res) => {
+  const { kind, fields } = req.body || {};
+  const names = kind === 'newsletter' ? ['Email'] : [
+    'Preferred experience', 'Travel dates', 'Travelers', 'Budget range (USD)',
+    'Accommodation', 'Additional requirements', 'Full name', 'Email', 'Phone', 'Country of residence'
+  ];
+  if (!['newsletter','enquiry'].includes(kind) || !fields || names.some(key =>
+    typeof fields[key] !== 'string' || fields[key].length > 120 ||
+    (key !== 'Additional requirements' && !fields[key].trim())) ||
+    !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fields.Email) ||
+    (kind === 'enquiry' && !/^[1-9]\d{0,3}$/.test(fields.Travelers))) {
+    return res.status(400).json({ error: 'Please check your entries and email address.' });
+  }
+  const details = Object.fromEntries(names.map(key => [key, fields[key].trim()]));
+  try {
+    const result = await getDB().collection('travel_requests').insertOne({kind, details, createdAt:new Date()}, { timeoutMS: 8000 });
+    if (!result.acknowledged) throw new Error();
+    res.status(201).json({ saved: true });
+  } catch {
+    res.status(503).json({error:'Could not confirm receipt. Please contact us via WhatsApp.'});
+  }
+});
+
+router.get('/requests', requireAdmin, async (req,res) => {
+  try {
+    const data = await getDB().collection('travel_requests').find().sort({createdAt:-1}).limit(100).toArray();
+    res.set('Cache-Control','no-store').json({data});
+  } catch {
+    res.status(503).json({error:'Unable to load requests.'});
+  }
+});
 module.exports = router;
