@@ -162,7 +162,7 @@ body[data-page=index] #mast:not(.solid):not(.expanded) #links summary:after{
   border-color:rgba(255,255,255,.85);
 }
 body[data-page=index] #mast:not(.solid):not(.expanded) #toggle{color:#fff;text-shadow:0 1px 14px rgba(0,0,0,.5)}
-.mark{display:block;width:clamp(150px,11vw,208px);height:auto}
+.mark{display:block;width:clamp(100px,6.8vw,128px);height:auto}
 a:has(>.mark){display:flex;align-items:center}
 #links{display:flex;align-items:center;gap:clamp(12px,1.6vw,26px);font:500 13px/1 var(--font-sans);letter-spacing:.08em;text-transform:uppercase}
 #links>a,#links summary{
@@ -804,7 +804,7 @@ body[data-page=index] .cinema{min-height:100svh}
   display:grid;grid-template-columns:1.55fr 1fr 1fr 1.25fr;gap:clamp(28px,3.6vw,56px);
   font-size:14.5px;
 }
-#end .mark{width:clamp(160px,12vw,220px);margin-bottom:18px;filter:brightness(0) invert(1)}
+#end .mark{width:clamp(132px,9vw,168px);margin-bottom:18px;filter:brightness(0) invert(1)}
 #end p{margin:0 0 18px;max-width:33ch;line-height:1.85}
 #end h3{
   color:#fff;font:600 12px/1 var(--font-sans);letter-spacing:.22em;text-transform:uppercase;
