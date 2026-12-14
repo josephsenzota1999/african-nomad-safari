@@ -1294,3 +1294,16 @@ body[data-page=index] .cinema{min-height:100svh}
 
 /* unify legacy .container edges with .wrap */
 .container{max-width:var(--container);padding-left:var(--pad-x);padding-right:var(--pad-x);margin-inline:auto}
+
+/* final responsive guard */
+html{overflow-x:hidden}
+body{overflow-x:hidden}
+@media (max-width:900px){
+  .destination-layout{grid-template-columns:1fr}
+  .about-main-grid{grid-template-columns:1fr}
+  .about-main-grid .sticky-col{position:static}
+}
+@media (max-width:760px){
+  .planner-grid,.tag-row,.faq-cats .chips{grid-template-columns:1fr}
+  .nav-cta .btn{padding:12px 18px;font-size:12px}
+}
