@@ -56,3 +56,106 @@ const journeys = [
     "For seasoned travelers who want untouched wilderness. Spot rare wild dogs, boat along Nyerere rivers, and explore Ruaha's baobabs.",
   ],
 ];
+
+// Adventor-style homepage sections
+const ideas = [
+  [
+    "Safari Game Drives",
+    34,
+    "Track big cats and elephant herds across the Serengeti plains on a private game drive.",
+    "tours",
+  ],
+  [
+    "Kilimanjaro Trekking",
+    30,
+    "Stand on the roof of Africa — choose from six scenic routes to Uhuru Peak.",
+    "trek",
+  ],
+  [
+    "Zanzibar Escape",
+    36,
+    "Unwind on white-sand beaches after your safari, with Stone Town and spice tours.",
+    "zanzibar",
+  ],
+  [
+    "Cultural Encounters",
+    22,
+    "Meet Maasai communities and share stories from the heart of East Africa.",
+    "about",
+  ],
+];
+const extras = [
+  [
+    "Serengeti Balloon Safari",
+    "From $550",
+    "Aerial Adventure",
+    "Float over the migration at dawn, ending with a bush breakfast.",
+    29,
+  ],
+  [
+    "Private Bush Dinner",
+    "From $90",
+    "Dining Under Stars",
+    "A lantern-lit dinner in the wilderness, arranged on any safari.",
+    23,
+  ],
+  [
+    "Stone Town & Spice Tour",
+    "From $45",
+    "Zanzibar Experience",
+    "History, flavours and bazaars on a private guided day tour.",
+    36,
+  ],
+  [
+    "Maasai Village Visit",
+    "From $25",
+    "Cultural Encounter",
+    "Spend a morning with a Maasai community near the parks.",
+    22,
+  ],
+];
+const features = [
+  [
+    "Various Adventures",
+    "Safaris, treks, beaches and cultural journeys across Tanzania and Kenya.",
+    '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5 13 13l-4.5 2.5L11 11z"/></svg>',
+  ],
+  [
+    "Trained Guides",
+    "Professional local guides with deep wildlife knowledge and fair wages.",
+    '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.2-3.6 3.8-5.5 7-5.5s5.8 1.9 7 5.5"/></svg>',
+  ],
+  [
+    "Custom Packages",
+    "Every journey is tailored to your dates, pace, interests and budget.",
+    '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 4 3 6.5v13L9 17l6 2.5 6-2.5v-13L15 7 9 4z"/><path d="M9 4v13M15 7v12.5"/></svg>',
+  ],
+  [
+    "Adventurous Trails",
+    "From crater floors to Uhuru Peak — routes for every level of explorer.",
+    '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m2 20 6.5-11 4 6.5 3-4.5L22 20H2z"/><circle cx="17" cy="6" r="2"/></svg>',
+  ],
+  [
+    "Family Trips",
+    "Private vehicles and family-friendly lodges that suit all ages.",
+    '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3 2.5 20h19L12 3z"/><path d="M12 9v6M9.5 18l2.5-3 2.5 3"/></svg>',
+  ],
+  [
+    "Complete Guide",
+    "One dedicated specialist plans your trip from arrival to departure.",
+    '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 5.5C6 4 8.5 3.5 12 4c3.5-.5 6 0 8 1.5v13c-2-1.5-4.5-2-8-1.5-3.5-.5-6 0-8 1.5v-13z"/><path d="M12 4v13"/></svg>',
+  ],
+];
+const stats = [
+  [9, "+", "National Parks"],
+  [2, "", "Countries"],
+  [4500, "+", "Happy Travellers"],
+];
+const locations = [
+  "Serengeti & Zanzibar, Tanzania",
+  "Serengeti National Park, Tanzania",
+  "Northern Serengeti, Tanzania",
+  "Kilimanjaro, Tanzania",
+  "Zanzibar, Tanzania",
+  "Nyerere & Ruaha, Tanzania",
+];

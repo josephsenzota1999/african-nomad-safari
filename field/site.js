@@ -120,21 +120,50 @@
   const atlas = `<section class="spread"><div class="kicker">Where to go</div><h2>Explore our destinations</h2><div class="atlas">${places.map(([n, u, i, d]) => `<a href="${u}.html">${photo(i)}<div><h3>${n}</h3>${d}<br><small>Explore destination ↗</small></div></a>`).join("")}</div></section>`;
   const main = $("#discover");
   if (home) {
-    main.innerHTML = `<div class="proof"><a href="${trip}"><strong>4.9/5</strong>TripAdvisor</a><a href="${google}"><strong>4.8/5</strong>Google Reviews</a><div><strong>4,500+</strong>Traveler reviews</div><div><strong>Since 2017</strong>Based in Arusha, Tanzania</div></div>${atlas}${cards([0, 1, 2, 3, 4, 5])}<section class="pair">${photo(23)}<div><div class="kicker">Our difference</div><h2>Why travel with Wild African Nomad?</h2><p>Our specialists in Arusha plan your journey from the first transfer to the last night in camp. We select stays to suit your pace and stay in touch as you travel.</p><p>On a private safari, your professional guide and dedicated vehicle give you time to linger at a sighting or take a quieter track.</p><a href="about.html">Meet the team →</a></div></section><section class="spread"><div class="kicker">Field notes</div><h2>The safari experience</h2><div class="tiles">${[
-      [28, "First light on a game drive"],
-      [22, "In the path of the herds"],
-      [36, "A slow afternoon on Zanzibar"],
-    ]
-      .map(([i, c]) => `<div>${photo(i)}${c}</div>`)
-      .join(
-        "",
-      )}</div></section><section class="pair">${photo(32)}<div><div class="kicker">Guest stories</div><div id="quote" aria-live="polite"></div><button id="nextStory">Next review →</button></div></section>`;
-    let j = 0;
-    ($("#nextStory").onclick = () => {
-      const [n, date, text, source] = stories[j++ % stories.length];
-      $("#quote").innerHTML =
-        `<h3>${n}</h3>★★★★★ · ${date} · <a href="${source === "Google" ? google : trip}">${source}</a><p>“${text}”</p>`;
-    })();
+    const pin = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22Q3 13 3 10a9 9 0 1 1 18 0Q21 13 12 22Z"/><circle cx="12" cy="10" r="3"/></svg>';
+    const proof = `<div class="proof"><a href="${trip}"><strong>4.9/5</strong>TripAdvisor</a><a href="${google}"><strong>4.8/5</strong>Google Reviews</a><div><strong>4,500+</strong>Traveler reviews</div><div><strong>Since 2017</strong>Based in Arusha, Tanzania</div></div>`;
+    const ideasHtml = `<section class="spread"><div class="kicker">Take yourself</div><h2>Adventure <em>Ideas</em></h2><div class="ideas">${ideas
+      .map(
+        ([t, img, d, u]) =>
+          `<article class="idea-card"><figure><a href="${u}.html">${photo(img)}</a></figure><h5><a href="${u}.html">${t}</a></h5><p>${d}</p><button class="enquire" data-plan="${t}">Enquire <span>→</span></button></article>`,
+      )
+      .join("")}</div></section>`;
+    const valueHtml = `<section class="value"><div class="value-media"><div class="badge">Since 2017<br>Arusha, TZ</div><figure class="m1">${photo(23)}</figure><figure class="m2">${photo(32)}</figure></div><div class="value-copy"><div class="kicker">Making it personal</div><h2>Making private tours, safaris affordable.</h2><p>Our specialists in Arusha plan your journey from the first transfer to the last night in camp. We select stays to suit your pace and stay in touch as you travel.</p><p>On a private safari, your professional guide and dedicated vehicle give you time to linger at a sighting or take a quieter track.</p><ul class="ticks"><li>Private 4x4 safari vehicle with pop-up roof</li><li>Handpicked lodges and tented camps</li><li>Fair wages and ethical porter treatment</li></ul><a class="text-link" href="about.html">Meet the team <span>→</span></a></div></section>`;
+    const extrasHtml = `<section class="band-sage"><div class="spread"><div class="kicker">Want em' Pack em'</div><h2>Safari <em>Extras</em></h2><div class="products">${extras
+      .map(
+        ([t, p, tag, d, img]) =>
+          `<article class="product-card"><div class="p-img">${photo(img)}<span class="tag">${tag}</span></div><div class="p-body"><h5>${t}</h5><p>${d}</p><div class="p-foot"><span class="price">${p} <small>pp</small></span><button class="mini-btn" data-plan="${t}">Enquire</button></div></div></article>`,
+      )
+      .join("")}</div><div class="center-cta"><button class="outline" data-plan="Safari extras">Add Extras to Your Safari <span>→</span></button><p style="margin-top:16px;font-size:14px;color:var(--muted)">Rates vary by season — request exact pricing in your quote.</p></div></div></section>`;
+    const spotHtml = `<section class="spread"><div class="kicker">Select your activity</div><h2>Explore <em>Activities</em></h2><div class="spotlight-wrap"><div class="spotlight" id="spotTrack">${journeys
+      .map(
+        ([n, p], i) =>
+          `<article class="act-card"><a class="a-img" href="${paths[i]}.html">${photo(pics[i])}</a><div class="a-body"><h3><a href="${paths[i]}.html">${n}</a></h3><div class="loc">${pin}${locations[i]}</div><div class="from"><span>Starts from <b>${p}</b></span><a class="go" href="${paths[i]}.html" aria-label="View ${n}">→</a></div></div></article>`,
+      )
+      .join("")}</div></div><div class="carousel-nav"><button id="spotPrev" aria-label="Scroll activities back">←</button><button id="spotNext" aria-label="Scroll activities forward">→</button></div></section>`;
+    const featsHtml = `<section class="spread"><div class="kicker">Value before business</div><h2>We Offer the <em>best</em></h2><div class="feat-grid">${features
+      .map(
+        ([t, d, ico]) =>
+          `<article class="feat"><div class="ico">${ico}</div><div><h5>${t}</h5><p>${d}</p></div></article>`,
+      )
+      .join("")}</div></section>`;
+    const footHtml = `<section class="footprints"><div class="inner"><div class="kicker">Miles of memories</div><h2>Our Footprints</h2><div class="stats">${stats
+      .map(
+        ([v, s, l]) =>
+          `<div class="stat"><b data-count="${v}">0${s}</b><span>${l}</span></div>`,
+      )
+      .join("")}</div><div class="quote-card"><span class="qmark">&ldquo;</span><blockquote>Life shrinks or expands in proportion to one&rsquo;s courage.</blockquote><cite>&mdash; Anais Nin</cite></div></div></section>`;
+    const talkImgs = [32, 23, 19, 26],
+      talkRoles = [
+        "Safari Traveller",
+        "Honeymoon Traveller",
+        "Adventure Traveller",
+        "Honeymoon Traveller",
+      ];
+    const talksHtml = `<section class="spread talks"><div class="kicker">Client Testimonial</div><h2>Adventure <em>Talks</em></h2><div class="talks-stage"><figure class="talk-photo"><img id="talkImg" src="field/${talkImgs[0]}.webp" alt="Guests on safari with Wild African Nomad"><figcaption class="chip"><b>4.9/5</b> · 4,500+ travellers</figcaption></figure><div class="talk-body"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote id="talkQuote"></blockquote><div class="who"><div class="av" id="talkAv"></div><div><h5 id="talkName"></h5><small id="talkRole"></small></div><a class="src" id="talkSrc" target="_blank" rel="noopener"></a></div><div class="talk-controls"><button id="talkPrev" aria-label="Previous review">←</button><button id="talkNext" aria-label="Next review">→</button><div class="talk-dots" id="talkDots"></div></div></div></div></section>`;
+    main.innerHTML =
+      proof + ideasHtml + valueHtml + extrasHtml + spotHtml + featsHtml + footHtml + talksHtml;
+    /* hero slider */
     let k = 0;
     const slides = [
       [26, "Serengeti National Park"],
@@ -153,6 +182,67 @@
           $(".controls i").style.setProperty("--slide", k * 25 + "%");
         }),
     );
+    /* spotlight carousel */
+    const track = $("#spotTrack");
+    const nudge = (dir) =>
+      track.scrollBy({
+        left: dir * (track.firstElementChild.offsetWidth + 28),
+        behavior: "smooth",
+      });
+    $("#spotPrev").onclick = () => nudge(-1);
+    $("#spotNext").onclick = () => nudge(1);
+    /* testimonials */
+    let t = 0;
+    const dots = $("#talkDots");
+    stories.forEach((_, i) =>
+      dots.insertAdjacentHTML(
+        "beforeend",
+        `<i role="button" aria-label="Review ${i + 1}"></i>`,
+      ),
+    );
+    function tellStory() {
+      const [n, date, text, source] = stories[t % stories.length];
+      $("#talkImg").src = `field/${talkImgs[t % talkImgs.length]}.webp`;
+      $("#talkQuote").textContent = `“${text}”`;
+      $("#talkName").textContent = n;
+      $("#talkRole").textContent = `${talkRoles[t % talkRoles.length]} · ${date}`;
+      $("#talkAv").textContent = n.trim()[0];
+      $("#talkSrc").href = source === "Google" ? google : trip;
+      $("#talkSrc").innerHTML = `${source} ↗`;
+      dots.querySelectorAll("i").forEach((d, i) =>
+        d.classList.toggle("on", i === t % stories.length),
+      );
+    }
+    tellStory();
+    $("#talkNext").onclick = () => (t++, tellStory());
+    $("#talkPrev").onclick = () => (t = (t + stories.length - 1) % stories.length, tellStory());
+    dots.querySelectorAll("i").forEach(
+      (d, i) => (d.onclick = () => ((t = i), tellStory())),
+    );
+    /* count-up stats */
+    const counts = document.querySelectorAll("[data-count]");
+    const run = (el) => {
+      const end = +el.dataset.count,
+        suffix = el.textContent.replace(/[\d,]/g, "").trim(),
+        t0 = performance.now(),
+        dur = 1400;
+      (function tick(now) {
+        const p = Math.min(1, (now - t0) / dur),
+          v = Math.round(end * (1 - Math.pow(1 - p, 3)));
+        el.textContent = v.toLocaleString() + suffix;
+        if (p < 1) requestAnimationFrame(tick);
+      })(t0);
+    };
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver(
+        (entries) =>
+          entries.forEach((e) => {
+            if (e.isIntersecting) run(e.target), io.unobserve(e.target);
+          }),
+        { threshold: 0.6 },
+      );
+      counts.forEach((el) => io.observe(el));
+    } else counts.forEach(run);
   } else if (page) {
     const routes = {
       machame: [
