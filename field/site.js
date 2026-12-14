@@ -6,44 +6,18 @@
     google = "https://www.google.com/search?q=African+Nomad+Safari+reviews",
     trip = "https://www.tripadvisor.com/Search?q=African%20Nomad%20Safari";
   const places = [
-    [
-      "Serengeti National Park",
-      "serengeti-national-park",
-      34,
-      "Follow big cats across the plains.",
-    ],
-    [
-      "Ngorongoro Crater",
-      "ngorongoro-conservation-area",
-      8,
-      "Look for grazing herds on the crater floor.",
-    ],
-    [
-      "Tarangire National Park",
-      "tarangire-national-park",
-      1,
-      "Elephant trails among ancient baobabs.",
-    ],
+    ["Serengeti National Park", "serengeti-national-park", 34, "Follow big cats across the plains."],
+    ["Ngorongoro Crater", "ngorongoro-conservation-area", 8, "Look for grazing herds on the crater floor."],
+    ["Tarangire National Park", "tarangire-national-park", 1, "Elephant trails among ancient baobabs."],
     ["Zanzibar Island", "zanzibar", 36, "Stone Town lanes and coral sands."],
     ["Mount Kilimanjaro", "trek", 30, "Trek from rainforest to alpine desert."],
-    [
-      "Ruaha National Park",
-      "ruaha",
-      3,
-      "Quiet tracks along the Great Ruaha River.",
-    ],
-    [
-      "Nyerere National Park",
-      "nyerere",
-      5,
-      "Watch hippos from the Rufiji River.",
-    ],
+    ["Ruaha National Park", "ruaha", 3, "Quiet tracks along the Great Ruaha River."],
+    ["Nyerere National Park", "nyerere", 5, "Watch hippos from the Rufiji River."],
   ];
   const logo =
       '<a href="index.html"><img class="mark" src="field/logo.png" alt="Wild African Nomad"></a>',
     link = ([name, path]) => `<a href="${path}.html">${name}</a>`,
-    plan =
-      '<button class="gold" data-plan>Plan Your Safari <span>↗</span></button>',
+    plan = '<button class="gold" data-plan>Plan Your Safari <span>↗</span></button>',
     photo = (i) => `<img loading="lazy" src="field/${i}.webp" alt="">`;
   const links = [
     ["Zanzibar", "zanzibar"],
@@ -89,123 +63,104 @@
     pics = [32, 34, 19, 30, 36, 1];
   journeys[3][0] = "7 Days Machame Route";
   const cards = (ids) =>
-    `<section class="spread" id="safaris"><div class="kicker">The collection</div><h2>Signature safari experiences</h2><div class="tiles">${ids
+    `<section class="spread" id="safaris"><div class="eyebrow">The collection</div><h2>Signature safari <em>experiences</em></h2><div class="tiles">${ids
       .map((i) => {
         const [n, p, d] = journeys[i];
         return `<article><a href="${paths[i]}.html">${photo(pics[i])}</a><small>From ${p} USD</small><h3>${n}</h3><p>${d}</p>${i < 3 ? `<p class="variant">Related itinerary from ${["$2,173", "$1,599", "$2,760"][i]} · Route and stays may differ</p>` : ""}<div><a href="${paths[i]}.html">View Itinerary →</a> <button data-plan="${n}">Plan This Safari</button></div></article>`;
       })
-      .join(
-        "",
-      )}</div><a class="gold" href="tours.html${page === "trek" ? "?type=trekking" : ""}">${page === "trek" ? "Compare all trekking routes" : "All safari packages"} →</a></section>`;
-  const faq = `<section class="spread questions"><h2>Safari questions</h2>${[
-    [
-      "When should I travel?",
-      "June to October generally brings dry tracks and wildlife gathering at water. For green landscapes and newborn wildebeest, ask about the southern Serengeti early in the year. Migration dates vary.",
-    ],
-    [
-      "Where will I stay?",
-      "Tell us whether you prefer tented camps, lodges or luxury accommodation. Ask for a night-by-night list and availability for your dates before booking.",
-    ],
-    [
-      "Can I change the route?",
-      "Yes. Share your dates, interests and pace in the planner. A local specialist can adapt the stops and transfers.",
-    ],
-    [
-      "How do I confirm the price?",
-      "Request a written quote for your group size, travel season and accommodation. Check park fees, flights, payment and cancellation terms before confirming.",
-    ],
+      .join("")}</div><a class="btn-outline" href="tours.html${page === "trek" ? "?type=trekking" : ""}">${page === "trek" ? "Compare all trekking routes" : "All safari packages"} →</a></section>`;
+  const faq = `<section class="spread questions"><div class="eyebrow">Good to know</div><h2>Safari <em>questions</em></h2>${[
+    ["When should I travel?", "June to October generally brings dry tracks and wildlife gathering at water. For green landscapes and newborn wildebeest, ask about the southern Serengeti early in the year. Migration dates vary."],
+    ["Where will I stay?", "Tell us whether you prefer tented camps, lodges or luxury accommodation. Ask for a night-by-night list and availability for your dates before booking."],
+    ["Can I change the route?", "Yes. Share your dates, interests and pace in the planner. A local specialist can adapt the stops and transfers."],
+    ["How do I confirm the price?", "Request a written quote for your group size, travel season and accommodation. Check park fees, flights, payment and cancellation terms before confirming."],
   ]
     .map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`)
     .join("")}</section>`;
-  const atlas = `<section class="spread"><div class="kicker">Where to go</div><h2>Explore our destinations</h2><div class="atlas">${places.map(([n, u, i, d]) => `<a href="${u}.html">${photo(i)}<div><h3>${n}</h3>${d}<br><small>Explore destination ↗</small></div></a>`).join("")}</div></section>`;
+  const atlas = `<section class="spread"><div class="eyebrow">Where to go</div><h2>Explore our <em>destinations</em></h2><div class="atlas">${places.map(([n, u, i, d]) => `<a href="${u}.html">${photo(i)}<div><h3>${n}</h3>${d}<br><small>Explore destination ↗</small></div></a>`).join("")}</div></section>`;
   const main = $("#discover");
   if (home) {
-    const pin = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22Q3 13 3 10a9 9 0 1 1 18 0Q21 13 12 22Z"/><circle cx="12" cy="10" r="3"/></svg>';
-    const proof = `<div class="proof"><a href="${trip}"><strong>4.9/5</strong>TripAdvisor</a><a href="${google}"><strong>4.8/5</strong>Google Reviews</a><div><strong>4,500+</strong>Traveler reviews</div><div><strong>Since 2017</strong>Based in Arusha, Tanzania</div></div>`;
-    const ideasHtml = `<section class="spread"><div class="kicker">Take yourself</div><h2>Adventure <em>Ideas</em></h2><div class="ideas">${ideas
-      .map(
-        ([t, img, d, u]) =>
-          `<article class="idea-card"><figure><a href="${u}.html">${photo(img)}</a></figure><h5><a href="${u}.html">${t}</a></h5><p>${d}</p><button class="enquire" data-plan="${t}">Enquire <span>→</span></button></article>`,
-      )
-      .join("")}</div></section>`;
-    const valueHtml = `<section class="value"><div class="value-media"><div class="badge">Since 2017<br>Arusha, TZ</div><figure class="m1">${photo(23)}</figure><figure class="m2">${photo(32)}</figure></div><div class="value-copy"><div class="kicker">Making it personal</div><h2>Making private tours, safaris affordable.</h2><p>Our specialists in Arusha plan your journey from the first transfer to the last night in camp. We select stays to suit your pace and stay in touch as you travel.</p><p>On a private safari, your professional guide and dedicated vehicle give you time to linger at a sighting or take a quieter track.</p><ul class="ticks"><li>Private 4x4 safari vehicle with pop-up roof</li><li>Handpicked lodges and tented camps</li><li>Fair wages and ethical porter treatment</li></ul><a class="text-link" href="about.html">Meet the team <span>→</span></a></div></section>`;
-    const extrasHtml = `<section class="band-sage"><div class="spread"><div class="kicker">Want em' Pack em'</div><h2>Safari <em>Extras</em></h2><div class="products">${extras
-      .map(
-        ([t, p, tag, d, img]) =>
-          `<article class="product-card"><div class="p-img">${photo(img)}<span class="tag">${tag}</span></div><div class="p-body"><h5>${t}</h5><p>${d}</p><div class="p-foot"><span class="price">${p} <small>pp</small></span><button class="mini-btn" data-plan="${t}">Enquire</button></div></div></article>`,
-      )
-      .join("")}</div><div class="center-cta"><button class="outline" data-plan="Safari extras">Add Extras to Your Safari <span>→</span></button><p style="margin-top:16px;font-size:14px;color:var(--muted)">Rates vary by season — request exact pricing in your quote.</p></div></div></section>`;
-    const spotHtml = `<section class="spread"><div class="kicker">Select your activity</div><h2>Explore <em>Activities</em></h2><div class="spotlight-wrap"><div class="spotlight" id="spotTrack">${journeys
-      .map(
-        ([n, p], i) =>
-          `<article class="act-card"><a class="a-img" href="${paths[i]}.html">${photo(pics[i])}</a><div class="a-body"><h3><a href="${paths[i]}.html">${n}</a></h3><div class="loc">${pin}${locations[i]}</div><div class="from"><span>Starts from <b>${p}</b></span><a class="go" href="${paths[i]}.html" aria-label="View ${n}">→</a></div></div></article>`,
-      )
-      .join("")}</div></div><div class="carousel-nav"><button id="spotPrev" aria-label="Scroll activities back">←</button><button id="spotNext" aria-label="Scroll activities forward">→</button></div></section>`;
-    const featsHtml = `<section class="spread"><div class="kicker">Value before business</div><h2>We Offer the <em>best</em></h2><div class="feat-grid">${features
-      .map(
-        ([t, d, ico]) =>
-          `<article class="feat"><div class="ico">${ico}</div><div><h5>${t}</h5><p>${d}</p></div></article>`,
-      )
-      .join("")}</div></section>`;
-    const footHtml = `<section class="footprints"><div class="inner"><div class="kicker">Miles of memories</div><h2>Our Footprints</h2><div class="stats">${stats
-      .map(
-        ([v, s, l]) =>
-          `<div class="stat"><b data-count="${v}">0${s}</b><span>${l}</span></div>`,
-      )
-      .join("")}</div><div class="quote-card"><span class="qmark">&ldquo;</span><blockquote>Life shrinks or expands in proportion to one&rsquo;s courage.</blockquote><cite>&mdash; Anais Nin</cite></div></div></section>`;
-    const talkImgs = [32, 23, 19, 26],
-      talkRoles = [
-        "Safari Traveller",
-        "Honeymoon Traveller",
-        "Adventure Traveller",
-        "Honeymoon Traveller",
-      ];
-    const talksHtml = `<section class="spread talks"><div class="kicker">Client Testimonial</div><h2>Adventure <em>Talks</em></h2><div class="talks-stage"><figure class="talk-photo"><img id="talkImg" src="field/${talkImgs[0]}.webp" alt="Guests on safari with Wild African Nomad"><figcaption class="chip"><b>4.9/5</b> · 4,500+ travellers</figcaption></figure><div class="talk-body"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote id="talkQuote"></blockquote><div class="who"><div class="av" id="talkAv"></div><div><h5 id="talkName"></h5><small id="talkRole"></small></div><a class="src" id="talkSrc" target="_blank" rel="noopener"></a></div><div class="talk-controls"><button id="talkPrev" aria-label="Previous review">←</button><button id="talkNext" aria-label="Next review">→</button><div class="talk-dots" id="talkDots"></div></div></div></div></section>`;
-    main.innerHTML =
-      proof + ideasHtml + valueHtml + extrasHtml + spotHtml + featsHtml + footHtml + talksHtml;
+    const pin = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22Q3 13 3 10a9 9 0 1 1 18 0Q21 13 12 22Z"/><circle cx="12" cy="10" r="3"/></svg>';
+    const trust = `<div class="trust-strip reveal"><a href="${trip}"><strong>4.9/5</strong>TripAdvisor</a><a href="${google}"><strong>4.8/5</strong>Google Reviews</a><div><strong>4,500+</strong>Traveller reviews</div><div><strong>Since 2017</strong>Arusha, Tanzania</div></div>`;
+    const feature = (i, extra = "") => {
+      const [n, p, d] = journeys[i];
+      return { n, p, d, href: `${paths[i]}.html`, img: pics[i], extra };
+    };
+    const f = feature(0);
+    const collection = `<section class="spread"><div class="eyebrow reveal">Curated journeys</div><h2 class="reveal">Signature safari <em>experiences</em></h2><p class="lede reveal">Private, tailor-made journeys through Tanzania and Kenya — designed by specialists who live and work in Arusha.</p>
+      <div class="collection-hero reveal">
+        <a class="media" href="${f.href}"><img loading="lazy" src="field/${f.img}.webp" alt="${f.n}"></a>
+        <div class="info"><span class="price-tag">From <b>${f.p}</b> USD · per person</span><h3><a href="${f.href}">${f.n}</a></h3><p>${f.d}</p><div class="meta" style="display:flex;gap:8px;flex-wrap:wrap"><span style="font:500 11.5px/1 Inter;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);border:1px solid var(--sand);border-radius:2em;padding:7px 13px;background:var(--ivory)">${locations[0]}</span></div><a class="text-link" href="${f.href}">View itinerary <span>→</span></a></div>
+      </div>
+      <div class="collection-row">${[1, 2].map((i) => {
+        const j = feature(i);
+        return `<article class="safari-card reveal"><a class="media" href="${j.href}"><img loading="lazy" src="field/${j.img}.webp" alt="${j.n}"><span class="price-tag">From <b>${j.p}</b> USD</span></a><div class="body"><div class="meta"><span>${locations[i]}</span></div><h3><a href="${j.href}">${j.n}</a></h3><p>${j.d}</p><a class="text-link" href="${j.href}">View itinerary <span>→</span></a></div></article>`;
+      }).join("")}</div>
+      <div class="collection-list reveal">${[3, 4, 5].map((i) => {
+        const j = feature(i);
+        return `<a class="cl-item" href="${j.href}"><img loading="lazy" src="field/${j.img}.webp" alt="${j.n}"><div><h5>${j.n}</h5><small>${locations[i]}</small></div><span class="cl-price">From ${j.p} <b>→</b></span></a>`;
+      }).join("")}</div>
+      <div class="center-cta reveal"><a class="btn-outline" href="tours.html">View All Safaris <span>→</span></a></div>
+    </section>`;
+    const mosaic = `<section class="spread"><div class="eyebrow reveal">Where the wild calls</div><h2 class="reveal">Popular <em>destinations</em></h2><p class="lede reveal">From the endless plains of the Serengeti to the coral sands of Zanzibar — every region has its own rhythm.</p>
+      <div class="mosaic reveal">
+        <a class="tile big" href="serengeti-national-park.html"><img loading="lazy" src="field/34.webp" alt="Serengeti National Park"><div class="label"><small>Tanzania</small><h3>Serengeti National Park</h3></div></a>
+        <a class="tile" href="ngorongoro-conservation-area.html"><img loading="lazy" src="field/8.webp" alt="Ngorongoro Crater"><div class="label"><small>Tanzania</small><h3>Ngorongoro Crater</h3></div></a>
+        <a class="tile" href="zanzibar.html"><img loading="lazy" src="field/36.webp" alt="Zanzibar"><div class="label"><small>Tanzania</small><h3>Zanzibar</h3></div></a>
+        <a class="tile" href="tarangire-national-park.html"><img loading="lazy" src="field/1.webp" alt="Tarangire National Park"><div class="label"><small>Tanzania</small><h3>Tarangire</h3></div></a>
+        <a class="tile" href="trek.html"><img loading="lazy" src="field/30.webp" alt="Mount Kilimanjaro"><div class="label"><small>Tanzania</small><h3>Mount Kilimanjaro</h3></div></a>
+        <a class="tile wide" href="nyerere.html"><img loading="lazy" src="field/5.webp" alt="Nyerere National Park"><div class="label"><small>Tanzania</small><h3>Nyerere National Park</h3></div></a>
+        <a class="tile" href="ruaha.html"><img loading="lazy" src="field/3.webp" alt="Ruaha National Park"><div class="label"><small>Tanzania</small><h3>Ruaha</h3></div></a>
+        <a class="tile" href="masai-mara-national-reserve.html"><img loading="lazy" src="field/22.webp" alt="Masai Mara"><div class="label"><small>Kenya</small><h3>Masai Mara</h3></div></a>
+      </div>
+    </section>`;
+    const why = `<section class="spread"><div class="why-grid">
+      <div class="why-media reveal"><div class="seal">Since<br>2017</div><figure class="m1"><img loading="lazy" src="images/safari_guides_team.png" alt="Wild African Nomad guides"></figure><figure class="m2"><img loading="lazy" src="images/guide_expert.png" alt="Professional safari guide"></figure></div>
+      <div class="reveal"><div class="eyebrow">Why travel with us</div><h2>Local expertise, <em>personal</em> service</h2><ol class="why-list">
+        <li><span class="num">01</span><div><h5>Specialists in Arusha</h5><p>Our team plans your journey from the first transfer to the last night in camp — and stays in touch as you travel.</p></div></li>
+        <li><span class="num">02</span><div><h5>Private guides & vehicles</h5><p>Your professional guide and dedicated vehicle give you time to linger at a sighting or take a quieter track.</p></div></li>
+        <li><span class="num">03</span><div><h5>Handpicked stays</h5><p>We select tented camps, lodges and beach retreats to suit your pace, comfort and budget.</p></div></li>
+        <li><span class="num">04</span><div><h5>Ethical by design</h5><p>Fair wages, ethical porter treatment and responsible tourism practices on every departure.</p></div></li>
+      </ol><a class="btn-dark" href="about.html">Meet The Team <span>→</span></a></div>
+    </div></section>`;
+    const story = `<section class="story-band reveal"><img loading="lazy" src="images/serengeti_wildlife.png" alt="Wildlife on the Serengeti plains"><div class="inner"><div class="eyebrow">The safari experience</div><blockquote>From the Serengeti plains to the <em>roof of Africa.</em></blockquote><p>Watch predators on the move at dawn, descend into the world's largest intact volcanic caldera, and end each day under a sky full of stars — every chapter written by the wild.</p><a class="btn-gold" href="destinations.html">Explore Destinations <span>→</span></a></div></section>`;
+    const talks = `<section class="spread"><div class="eyebrow">Client testimonial</div><h2>Adventure <em>talks</em></h2>
+      <div class="talk-stage reveal"><div class="talk-stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote id="talkQuote"></blockquote>
+      <div class="talk-who"><div class="av" id="talkAv"></div><div style="text-align:left"><h5 id="talkName"></h5><small id="talkRole"></small></div><a class="src" id="talkSrc" target="_blank" rel="noopener"></a></div>
+      <div class="talk-controls"><button id="talkPrev" aria-label="Previous review">←</button><div class="talk-dots" id="talkDots"></div><button id="talkNext" aria-label="Next review">→</button></div></div>
+    </section>`;
+    const news = `<div class="newsletter-band reveal"><div><div class="eyebrow">Stay inspired</div><h2>Travel notes from <em>the wild</em></h2><p>Occasional safari stories, seasonal wildlife updates and planning advice — straight from our team in Arusha.</p></div><form class="newsletter-lite"><input aria-label="Your name" type="text" maxlength="120" required placeholder="Your name"><input aria-label="Email address" type="email" maxlength="120" required placeholder="Email address"><button class="btn-gold" type="submit">Request signup →</button><p role="status"></p></form></div>`;
+    main.innerHTML = trust + collection + mosaic + why + story + talks + news;
     /* hero slider */
     let k = 0;
     const slides = [
-      [26, "Serengeti National Park"],
-      [29, "Savannah sunset"],
-      [30, "Mount Kilimanjaro"],
-      [36, "Zanzibar Island"],
+      ["images/hero_safari.png", "Serengeti National Park"],
+      ["field/26.webp", "Serengeti at sunset"],
+      ["images/kilimanjaro_trek.png", "Mount Kilimanjaro"],
+      ["images/zanzibar_beach.png", "Zanzibar Island"],
     ];
     document.querySelectorAll(".controls button").forEach(
       (b, i) =>
         (b.onclick = () => {
-          k = (k + (i ? 1 : 3)) % 4;
-          $("#scene").src = `field/${slides[k][0]}.webp`;
+          k = (k + (i ? 1 : 3)) % slides.length;
+          $("#scene").src = slides[k][0];
           $("#scene").alt = slides[k][1];
           $(".controls span").textContent = slides[k][1] + ", Tanzania";
           $(".controls b").textContent = "0" + (k + 1);
           $(".controls i").style.setProperty("--slide", k * 25 + "%");
         }),
     );
-    /* spotlight carousel */
-    const track = $("#spotTrack");
-    const nudge = (dir) =>
-      track.scrollBy({
-        left: dir * (track.firstElementChild.offsetWidth + 28),
-        behavior: "smooth",
-      });
-    $("#spotPrev").onclick = () => nudge(-1);
-    $("#spotNext").onclick = () => nudge(1);
     /* testimonials */
     let t = 0;
     const dots = $("#talkDots");
     stories.forEach((_, i) =>
-      dots.insertAdjacentHTML(
-        "beforeend",
-        `<i role="button" aria-label="Review ${i + 1}"></i>`,
-      ),
+      dots.insertAdjacentHTML("beforeend", `<i role="button" aria-label="Review ${i + 1}"></i>`),
     );
     function tellStory() {
-      const [n, date, text, source] = stories[t % stories.length];
-      $("#talkImg").src = `field/${talkImgs[t % talkImgs.length]}.webp`;
-      $("#talkQuote").textContent = `“${text}”`;
+      const [n, date, text, source, role] = stories[t % stories.length];
+      $("#talkQuote").textContent = text;
       $("#talkName").textContent = n;
-      $("#talkRole").textContent = `${talkRoles[t % talkRoles.length]} · ${date}`;
+      $("#talkRole").textContent = `${role || "Traveller"} · ${date}`;
       $("#talkAv").textContent = n.trim()[0];
       $("#talkSrc").href = source === "Google" ? google : trip;
       $("#talkSrc").innerHTML = `${source} ↗`;
@@ -215,147 +170,114 @@
     }
     tellStory();
     $("#talkNext").onclick = () => (t++, tellStory());
-    $("#talkPrev").onclick = () => (t = (t + stories.length - 1) % stories.length, tellStory());
-    dots.querySelectorAll("i").forEach(
-      (d, i) => (d.onclick = () => ((t = i), tellStory())),
-    );
-    /* count-up stats */
-    const counts = document.querySelectorAll("[data-count]");
-    const run = (el) => {
-      const end = +el.dataset.count,
-        suffix = el.textContent.replace(/[\d,]/g, "").trim(),
-        t0 = performance.now(),
-        dur = 1400;
-      (function tick(now) {
-        const p = Math.min(1, (now - t0) / dur),
-          v = Math.round(end * (1 - Math.pow(1 - p, 3)));
-        el.textContent = v.toLocaleString() + suffix;
-        if (p < 1) requestAnimationFrame(tick);
-      })(t0);
-    };
-    if ("IntersectionObserver" in window) {
-      const io = new IntersectionObserver(
-        (entries) =>
-          entries.forEach((e) => {
-            if (e.isIntersecting) run(e.target), io.unobserve(e.target);
-          }),
-        { threshold: 0.6 },
-      );
-      counts.forEach((el) => io.observe(el));
-    } else counts.forEach(run);
-  } else if (page) {
+    $("#talkPrev").onclick = () => ((t = (t + stories.length - 1) % stories.length), tellStory());
+    dots.querySelectorAll("i").forEach((d, i) => (d.onclick = () => ((t = i), tellStory())));
+  } else if (page && main) {
     const routes = {
-      machame: [
-        "Machame Gate & rainforest",
-        "Shira Plateau",
-        "Lava Tower to Barranco",
-        "Karanga Valley",
-        "Barafu Camp",
-        "Uhuru Peak & descent",
-        "Mweka Gate",
-      ],
-      south: [
-        "Nyerere · Rufiji boat safari",
-        "Game drives in Nyerere",
-        "Transfer toward Ruaha",
-        "Ruaha · baobabs and river tracks",
-        "Return transfer",
-      ],
-      island: [
-        "Stone Town · old quarter",
-        "Spice plantations",
-        "Nungwi · beach days",
-        "Departure",
-      ],
+      machame: ["Machame Gate & rainforest", "Shira Plateau", "Lava Tower to Barranco", "Karanga Valley", "Barafu Camp", "Uhuru Peak & descent", "Mweka Gate"],
+      south: ["Nyerere · Rufiji boat safari", "Game drives in Nyerere", "Transfer toward Ruaha", "Ruaha · baobabs and river tracks", "Return transfer"],
+      island: ["Stone Town · old quarter", "Spice plantations", "Nungwi · beach days", "Departure"],
     };
     const [pic, text] = {
-      kenya: [
-        22,
-        "Follow the herds through the Masai Mara with a private guide. Ask us to combine Kenya’s grasslands with Tanzania’s northern circuit.",
-      ],
-      trek: [
-        30,
-        "Choose your path to Uhuru Peak. Compare forest approaches, high camps and time to acclimatize.",
-      ],
-      zanzibar: [
-        36,
-        "Walk the old streets of Stone Town before heading north to the white sands of Nungwi.",
-      ],
-      ruaha: [
-        3,
-        "Follow elephant tracks between baobabs and watch for predators near the Great Ruaha River in the dry season.",
-      ],
-      nyerere: [
-        5,
-        "Explore southern Tanzania by water and road. Look for hippos along the Rufiji and wild dogs on early drives.",
-      ],
+      kenya: [22, "Follow the herds through the Masai Mara with a private guide. Ask us to combine Kenya’s grasslands with Tanzania’s northern circuit."],
+      trek: [30, "Choose your path to Uhuru Peak. Compare forest approaches, high camps and time to acclimatize."],
+      zanzibar: [36, "Walk the old streets of Stone Town before heading north to the white sands of Nungwi."],
+      ruaha: [3, "Follow elephant tracks between baobabs and watch for predators near the Great Ruaha River in the dry season."],
+      nyerere: [5, "Explore southern Tanzania by water and road. Look for hippos along the Rufiji and wild dogs on early drives."],
       faq: [28, ""],
     }[page] || [pics[paths.indexOf(page)], journeys[paths.indexOf(page)][2]];
-    $(".cover").style.backgroundImage =
-      `linear-gradient(#0002,#0009),url(field/${pic}.webp)`;
+    $(".cover").style.backgroundImage = `linear-gradient(rgba(20,32,26,.35),rgba(18,32,25,.62)),url(${typeof pic === "string" ? pic : `field/${pic}.webp`})`;
     const stops = routes[page];
     main.innerHTML =
       (text
-        ? `<section class="spread questions"><p>${text}</p>${stops ? `<h2>Suggested route</h2><small>From ${journeys[paths.indexOf(page)][1]} USD · Confirm daily schedule and inclusions with your guide</small>${stops.map((s, i) => `<p>0${i + 1}　${s}</p>`).join("")}` : page === "kenya" ? link(["Explore Masai Mara →", "masai-mara-national-reserve"]) : page === "trek" ? link(["Mountain guide →", "kilimanjaro-mountain"]) : ""}<br>${plan}</section>`
+        ? `<section class="spread questions"><p>${text}</p>${stops ? `<h2>Suggested <em>route</em></h2><small>From ${journeys[paths.indexOf(page)][1]} USD · Confirm daily schedule and inclusions with your guide</small>${stops.map((s, i) => `<p>0${i + 1}　${s}</p>`).join("")}` : page === "kenya" ? link(["Explore Masai Mara →", "masai-mara-national-reserve"]) : page === "trek" ? link(["Mountain guide →", "kilimanjaro-mountain"]) : ""}<br>${plan}</section>`
         : "") +
-      (page === "kenya" || page === "faq"
-        ? ""
-        : cards(
-            { trek: [3], zanzibar: [4, 0], ruaha: [5], nyerere: [5] }[page] || [
-              0, 1, 2,
-            ],
-          )) +
+      (page === "kenya" || page === "faq" ? "" : cards({ trek: [3], zanzibar: [4, 0], ruaha: [5], nyerere: [5] }[page] || [0, 1, 2])) +
       faq;
-  } else {
+  } else if (!home) {
     const inquiry = $(".inquiry-form-fields");
     if (inquiry) {
       inquiry.outerHTML = plan;
       const points = [
-        ["Arusha", 285, 115],
-        ["Tarangire", 215, 190],
-        ["Manyara", 166, 134],
-        ["Serengeti", 63, 31],
-        ["Ngorongoro", 128, 87],
-        ["Zanzibar", 405, 272],
-        ["Kilimanjaro", 369, 75],
-        ["Moshi", 365, 127],
-        ["Mikumi", 254, 278],
+        ["Arusha", 285, 115], ["Tarangire", 215, 190], ["Manyara", 166, 134],
+        ["Serengeti", 63, 31], ["Ngorongoro", 128, 87], ["Zanzibar", 405, 272],
+        ["Kilimanjaro", 369, 75], ["Moshi", 365, 127], ["Mikumi", 254, 278],
       ];
       const days = [...document.querySelectorAll(".day-title")];
       const stops = days
-        .flatMap((day) =>
-          points.filter(([name]) => day.textContent.includes(name)),
-        )
+        .flatMap((day) => points.filter(([name]) => day.textContent.includes(name)))
         .filter((point, i, all) => point !== all[i - 1]);
       if (stops.length > 1) {
         const unique = [...new Set(stops)];
         $(".itinerary-section")?.insertAdjacentHTML(
           "beforebegin",
-          `<details class="route"><summary>Route map · ${unique.length} stops</summary><svg viewBox="0 0 480 310" role="img" aria-label="Schematic itinerary route"><path fill="#d4e5df" d="M480 125L385 236L365 310H480Z"/><polyline fill="none" stroke="#a06d27" stroke-width="2" stroke-dasharray="5 4" points="${stops.map(([, x, y]) => `${x},${y}`).join(" ")}"/>${unique.map(([name, x, y]) => `<circle cx="${x}" cy="${y}" r="6" fill="#183d32"/><text x="${x}" y="${y - 12}" text-anchor="middle">${name}</text>`).join("")}</svg><p>${stops.map(([n]) => n).join(" → ")} · Not to scale</p></details>`,
+          `<details class="route"><summary>Route map · ${unique.length} stops</summary><svg viewBox="0 0 480 310" role="img" aria-label="Schematic itinerary route"><path fill="#e9e0d1" d="M480 125L385 236L365 310H480Z"/><polyline fill="none" stroke="#b99555" stroke-width="2" stroke-dasharray="5 4" points="${stops.map(([, x, y]) => `${x},${y}`).join(" ")}"/>${unique.map(([name, x, y]) => `<circle cx="${x}" cy="${y}" r="6" fill="#183d32"/><text x="${x}" y="${y - 12}" text-anchor="middle">${name}</text>`).join("")}</svg><p>${stops.map(([n]) => n).join(" → ")} · Not to scale</p></details>`,
         );
       }
       $(".detail-grid")?.parentElement.insertAdjacentHTML("afterend", faq);
     }
-
-    if ($(".blog-grid"))
-      $(".blog-grid")
-        .closest(".container")
-        ?.insertAdjacentHTML("afterend", atlas);
-    if ($(".tours-catalog"))
-      $(".page-banner h1").textContent = "Tanzania safari tours";
+    if ($(".blog-grid")) $(".blog-grid").closest(".container")?.insertAdjacentHTML("afterend", atlas);
+    if ($(".tours-catalog")) $(".page-banner h1").textContent = "Tanzania safari tours";
   }
+
+  /* ---------- page enhancements (all pages) ---------- */
+  /* expandable day-by-day timeline */
+  document.querySelectorAll(".itinerary-section .day-item").forEach((item, i) => {
+    const title = item.querySelector(".day-title");
+    if (!title || item.querySelector(".day-fold")) return;
+    const fold = document.createElement("div");
+    fold.className = "day-fold";
+    while (title.nextSibling) fold.appendChild(title.nextSibling);
+    item.appendChild(fold);
+    item.classList.toggle("open", i === 0);
+    title.setAttribute("role", "button");
+    title.setAttribute("tabindex", "0");
+    title.setAttribute("aria-expanded", i === 0);
+    const toggle = () => {
+      const open = item.classList.toggle("open");
+      title.setAttribute("aria-expanded", open);
+    };
+    title.addEventListener("click", toggle);
+    title.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); }
+    });
+  });
+  /* compact sticky booking CTA on mobile */
+  const sb = $(".sidebar-card");
+  if (sb) {
+    const price = (sb.querySelector(".price-amount")?.textContent || "").trim().split("/")[0].trim();
+    const name = ($(".detail-title")?.textContent || "Safari enquiry").trim();
+    document.body.insertAdjacentHTML(
+      "beforeend",
+      `<div id="mobileBook"><div><small>${name.length > 34 ? name.slice(0, 32) + "…" : name}</small><b>${price}</b></div><button data-plan>Enquire Now</button></div>`,
+    );
+    document.body.classList.add("has-book-bar");
+  }
+  /* subtle reveal on scroll */
+  document
+    .querySelectorAll(".related-itineraries-section,.bottom-highlights-wrap,.spread.questions")
+    .forEach((el) => el.classList.add("reveal"));
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((e) => {
+          if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+        }),
+      { threshold: 0.08, rootMargin: "0px 0px -40px 0px" },
+    );
+    document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+  } else {
+    document.querySelectorAll(".reveal").forEach((el) => el.classList.add("in"));
+  }
+
+  /* ---------- shared chrome: planning band + footer + planner ---------- */
   document.body.insertAdjacentHTML(
     "beforeend",
-    `<section class="invitation"><h2>Your African Adventure Starts Here.</h2><p>Every great journey begins with a dream. Let us turn yours into an unforgettable African safari.</p><button class="gold" data-plan>Start Planning Your Safari ↗</button></section><div id="end"><div>${logo}<p>Private safaris from Arusha, Tanzania.</p><a href="tel:+255668313179">+255 668 313 179</a><a href="${wa}Hello">WhatsApp Us ↗</a><a href="https://www.instagram.com/africannomadsafari/">Instagram ↗</a></div><div><h3>Explore</h3>${links}${link(["FAQ", "faq"])}</div><div><h3>Journeys</h3>${journeys.map(([n], i) => link([n, paths[i]])).join("")}</div><div><h3>Newsletter</h3><form hidden id="signup"><input aria-label="Newsletter email" type="email" maxlength="120" required placeholder="Email address"><button>Request signup →</button><p role="status"></p></form><a href="${wa}Please%20subscribe%20me%20to%20your%20newsletter">Request signup via WhatsApp ↗</a><details><summary>Privacy</summary>Sending a request stores your details for our team to respond. Opening WhatsApp shares your draft with WhatsApp under its privacy policy.</details><details><summary>Booking terms</summary>Enquiries are not bookings. Request written payment and cancellation terms before paying.</details></div></div><dialog id="planner" aria-labelledby="pTitle"><button aria-label="Close" id="shut">×</button><small></small><h2 id="pTitle"></h2><form></form></dialog>`,
+    `<section class="plan-band"><div class="eyebrow">Custom safari planning</div><h2>Your African adventure <em>starts here.</em></h2><p>Every great journey begins with a dream. Let us turn yours into an unforgettable African safari.</p><div class="actions"><button class="btn-gold" data-plan>Start Planning Your Safari ↗</button><a class="btn-outline" href="${wa}Hello%20Wild%20African%20Nomad" target="_blank" rel="noopener">WhatsApp Us</a></div></section><div id="end"><div>${logo}<p>Private safaris from Arusha, Tanzania.</p><a href="tel:+255668313179">+255 668 313 179</a><a href="${wa}Hello">WhatsApp Us ↗</a><a href="https://www.instagram.com/africannomadsafari/">Instagram ↗</a></div><div><h3>Explore</h3>${links}${link(["FAQ", "faq"])}</div><div><h3>Journeys</h3>${journeys.map(([n], i) => link([n, paths[i]])).join("")}</div><div><h3>Newsletter</h3><form hidden class="newsletter-lite" id="signup"><input aria-label="Newsletter email" type="email" maxlength="120" required placeholder="Email address"><button>Request signup →</button><p role="status"></p></form><a href="${wa}Please%20subscribe%20me%20to%20your%20newsletter">Request signup via WhatsApp ↗</a><details><summary>Privacy</summary>Sending a request stores your details for our team to respond. Opening WhatsApp shares your draft with WhatsApp under its privacy policy.</details><details><summary>Booking terms</summary>Enquiries are not bookings. Request written payment and cancellation terms before paying.</details></div><div class="footer-legal"><span>© Wild African Nomad Safari · Arusha, Tanzania</span><span>Private safaris · Kilimanjaro treks · Zanzibar escapes</span></div></div><dialog id="planner" aria-labelledby="pTitle"><button aria-label="Close" id="shut">×</button><small></small><h2 id="pTitle"></h2><form></form></dialog>`,
   );
   const box = $("#planner"),
     form = $("#planner form"),
-    steps = [
-      "Your journey",
-      "Travel style",
-      "Contact details",
-      "Confirm your enquiry",
-    ],
+    steps = ["Your journey", "Travel style", "Contact details", "Confirm your enquiry"],
     fields = [
       ["Preferred experience", "Travel dates", "Travelers"],
       ["Budget range (USD)", "Accommodation", "Additional requirements"],
@@ -377,30 +299,20 @@
     step = i;
     $("#planner small").textContent = `Step ${i + 1} of 4`;
     $("#pTitle").textContent = steps[i];
-    Array.from(form.querySelectorAll("fieldset")).forEach(
-      (f, j) => (f.disabled = f.hidden = j !== i),
-    );
+    Array.from(form.querySelectorAll("fieldset")).forEach((f, j) => (f.disabled = f.hidden = j !== i));
     $("#back").hidden = !i;
     form.querySelector("button.gold").hidden = i === 3;
     form.querySelector("a").hidden = form.querySelector("pre").hidden = i !== 3;
     if (i === 3) {
-      const msg = Array.from(
-        form.querySelectorAll("input"),
-        (x) => x.name + ": " + x.value,
-      ).join("\n");
-      form.querySelector("pre").textContent =
-        msg +
-        "\n\nNothing sent yet. If using WhatsApp, press Send there to finish.";
+      const msg = Array.from(form.querySelectorAll("input"), (x) => x.name + ": " + x.value).join("\n");
+      form.querySelector("pre").textContent = msg + "\n\nNothing sent yet. If using WhatsApp, press Send there to finish.";
       form.querySelector("a").href = wa + encodeURIComponent(msg);
     }
     box.scrollTop = 0;
     form.querySelector("fieldset:not([hidden]) input")?.focus();
   }
   $("#back").onclick = () => show(step - 1);
-  form.onsubmit = (e) => {
-    e.preventDefault();
-    show(Math.min(3, step + 1));
-  };
+  form.onsubmit = (e) => { e.preventDefault(); show(Math.min(3, step + 1)); };
   $("#shut").onclick = () => box.close();
   document.addEventListener("click", (e) => {
     const b = e.target.closest("[data-plan]");
@@ -414,15 +326,13 @@
     box.showModal();
     show(0);
   });
-  const signup = $("#signup"),
-    direct = $("#direct");
   fetch("/api/requests/status")
     .then((r) => (r.ok ? r.json() : null))
     .then((data) => {
       if (!data?.available) return;
       online = true;
-      signup.hidden = false;
-      direct.hidden = step !== 3;
+      document.querySelectorAll("form.newsletter-lite").forEach((f) => (f.hidden = false));
+      $("#direct").hidden = step !== 3;
     })
     .catch(() => {});
   async function send(kind, fields) {
@@ -431,51 +341,42 @@
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ kind, fields }),
     });
-    if (response.status === 400)
-      throw new Error("Check your entries and email address.");
+    if (response.status === 400) throw new Error("Check your entries and email address.");
     if (!response.ok || !(await response.json()).saved) throw new Error();
   }
-  signup.onsubmit = async (e) => {
-    e.preventDefault();
-    const status = $("#signup p"),
-      button = $("#signup button");
-    button.disabled = true;
-    try {
-      await send("newsletter", { Email: $("#signup input").value });
-      status.textContent = "Signup request received.";
-      signup.reset();
-    } catch (error) {
-      status.textContent =
-        error.message || "Could not confirm signup. Please use WhatsApp.";
-    } finally {
-      button.disabled = false;
-    }
-  };
+  document.querySelectorAll("form.newsletter-lite").forEach((nl) => {
+    nl.onsubmit = async (e) => {
+      e.preventDefault();
+      const status = nl.querySelector("[role=status]"),
+        button = nl.querySelector("button");
+      button.disabled = true;
+      try {
+        const email = nl.querySelector("input[type=email]").value;
+        await send("newsletter", { Email: email });
+        status.textContent = "Signup request received.";
+        nl.reset();
+      } catch (error) {
+        status.textContent = error.message || "Could not confirm signup. Please use WhatsApp.";
+      } finally {
+        button.disabled = false;
+      }
+    };
+  });
+  const direct = $("#direct");
   direct.onclick = async () => {
     direct.disabled = true;
     $("#back").disabled = true;
     const status = $("#planner [role=status]");
     status.textContent = "Sending…";
     try {
-      await send(
-        "enquiry",
-        Object.fromEntries(
-          [...form.querySelectorAll("input")].map((x) => [x.name, x.value]),
-        ),
-      );
+      await send("enquiry", Object.fromEntries([...form.querySelectorAll("input")].map((x) => [x.name, x.value])));
       $("#pTitle").textContent = "Enquiry received";
-      status.textContent =
-        "Thank you. Our team will contact you to plan your journey. This is not a confirmed booking.";
-      direct.hidden =
-        $("#back").hidden =
-        form.querySelector("pre").hidden =
-        form.querySelector("a").hidden =
-          true;
+      status.textContent = "Thank you. Our team will contact you to plan your journey. This is not a confirmed booking.";
+      direct.hidden = $("#back").hidden = form.querySelector("pre").hidden = form.querySelector("a").hidden = true;
       form.reset();
       step = 0;
     } catch (error) {
-      status.textContent =
-        error.message || "Could not confirm receipt. Please use WhatsApp.";
+      status.textContent = error.message || "Could not confirm receipt. Please use WhatsApp.";
     } finally {
       direct.disabled = $("#back").disabled = false;
     }

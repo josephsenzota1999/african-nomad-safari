@@ -4,12 +4,138 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Frequently Asked Questions | Wild African Nomad Safari</title>
+    <meta name="description" content="Answers to common questions about planning a Tanzania safari — travel requirements, health and safety, accommodation, payments, Kilimanjaro and Zanzibar." />
     <link rel="stylesheet" href="field/site.css" />
     <script defer src="field/content.js"></script>
     <script defer src="field/site.js"></script>
   </head>
   <body class="edition" data-page="faq">
-    <section class="cover"><h1>Frequently Asked Questions</h1></section>
-    <main id="discover"></main>
+    <section class="page-banner" style="background-image:url('images/hero_safari.png')">
+      <div>
+        <p class="hero-kicker">Plan with confidence</p>
+        <h1>Frequently Asked Questions</h1>
+        <p>Everything you need to know before your safari — from visas and vaccines to camps and Kilimanjaro.</p>
+      </div>
+    </section>
+
+    <div class="faq-wrap">
+      <div class="faq-search">
+        <input type="text" id="faqSearch" placeholder="Search questions…" aria-label="Search frequently asked questions">
+        <button class="btn-gold" id="faqSearchBtn" type="button">Search</button>
+      </div>
+
+      <div class="faq-cats" id="faqCats">
+        <button class="faq-cat active" data-cat="all">All</button>
+        <button class="faq-cat" data-cat="planning">Safari Planning</button>
+        <button class="faq-cat" data-cat="accommodation">Accommodation</button>
+        <button class="faq-cat" data-cat="requirements">Travel Requirements</button>
+        <button class="faq-cat" data-cat="payments">Payments</button>
+        <button class="faq-cat" data-cat="health">Health &amp; Safety</button>
+        <button class="faq-cat" data-cat="transport">Transportation</button>
+        <button class="faq-cat" data-cat="kilimanjaro">Kilimanjaro</button>
+        <button class="faq-cat" data-cat="zanzibar">Zanzibar</button>
+      </div>
+
+      <div class="faq-group" data-cat="planning">
+        <h3>Safari Planning</h3>
+        <details class="faq-item"><summary>When is the best time to travel?</summary><div class="faq-a">June to October generally brings dry tracks and wildlife gathering at water. For green landscapes and newborn wildebeest, ask about the southern Serengeti early in the year. Migration dates vary — talk to us about your specific interests.</div></details>
+        <details class="faq-item"><summary>Can I change or customise a route?</summary><div class="faq-a">Yes. Share your dates, interests and pace in the trip planner. A local specialist can adapt the stops, camps and transfers — every journey we sell is tailor-made.</div></details>
+        <details class="faq-item"><summary>How far in advance should I book?</summary><div class="faq-a">Three to nine months is comfortable for peak season (June–October and the December holidays), when the best camps fill early. Last-minute trips are often possible too — just ask.</div></details>
+        <details class="faq-item"><summary>Are safaris private or in groups?</summary><div class="faq-a">Both are available. On a private safari, your professional guide and dedicated vehicle give you time to linger at a sighting or take a quieter track. Small-group departures offer a sociable, cost-effective alternative.</div></details>
+      </div>
+
+      <div class="faq-group" data-cat="accommodation">
+        <h3>Accommodation</h3>
+        <details class="faq-item"><summary>Where will I stay?</summary><div class="faq-a">Tell us whether you prefer tented camps, lodges or luxury accommodation. Ask for a night-by-night list and availability for your dates before booking — we match stays to your pace and budget.</div></details>
+        <details class="faq-item"><summary>What is the difference between a tented camp and a lodge?</summary><div class="faq-a">Tented camps offer an immersive bush experience — canvas walls, real beds and en-suite bathrooms, often in remote locations. Lodges provide solid-walled rooms, larger common areas and sometimes pools. Many itineraries mix both.</div></details>
+        <details class="faq-item"><summary>Are dietary requirements catered for?</summary><div class="faq-a">Yes — vegetarian, vegan, gluten-free and other requirements can be arranged with notice. Let your specialist know when booking so camps and cooks can prepare.</div></details>
+      </div>
+
+      <div class="faq-group" data-cat="requirements">
+        <h3>Travel Requirements</h3>
+        <details class="faq-item"><summary>Do I need a visa for Tanzania?</summary><div class="faq-a">Most nationalities require a visa. Many travellers are eligible for an eVisa applied for online in advance, or a visa on arrival — requirements change, so check the official Tanzania Immigration website or your nearest Tanzanian embassy before travel. Your passport should be valid for at least six months.</div></details>
+        <details class="faq-item"><summary>Do I need a yellow fever certificate?</summary><div class="faq-a">A yellow fever vaccination certificate is required for travellers arriving from, or transiting through, a yellow fever risk country. Entry rules can change — confirm current requirements with your doctor or a travel clinic before departure.</div></details>
+        <details class="faq-item"><summary>Is travel insurance required?</summary><div class="faq-a">Comprehensive travel and medical insurance — including emergency evacuation — is strongly recommended for every traveller. We can suggest a suitable provider on request.</div></details>
+      </div>
+
+      <div class="faq-group" data-cat="payments">
+        <h3>Payments</h3>
+        <details class="faq-item"><summary>How do I confirm the price?</summary><div class="faq-a">Request a written quote for your group size, travel season and accommodation. Check park fees, flights, payment and cancellation terms before confirming.</div></details>
+        <details class="faq-item"><summary>How do I pay?</summary><div class="faq-a">Enquiries are not bookings. We issue a written invoice with deposit and balance schedules, bank transfer details and cancellation terms. Request these terms in writing before paying any money.</div></details>
+        <details class="faq-item"><summary>Are park fees included?</summary><div class="faq-a">Our safari quotes include park entry and concession fees for the itinerary — always check the inclusions list on your itinerary and ask us about anything unclear.</div></details>
+      </div>
+
+      <div class="faq-group" data-cat="health">
+        <h3>Health &amp; Safety</h3>
+        <details class="faq-item"><summary>What about malaria?</summary><div class="faq-a">Tanzania is a malaria-risk area. Consult your doctor or a travel clinic about prophylaxis before travel, and use repellent, long sleeves at dawn and dusk, and treated nets where provided.</div></details>
+        <details class="faq-item"><summary>Is it safe to drink the water?</summary><div class="faq-a">We recommend bottled or treated water throughout — all our safari vehicles and camps provide safe drinking water, and we minimise plastic waste by refilling reusable bottles.</div></details>
+        <details class="faq-item"><summary>What safety standards do your guides follow?</summary><div class="faq-a">Our guides are trained professionals with deep wildlife knowledge, and our mountain crew includes Wilderness First Responder and CPR certified guides with emergency oxygen. We plan conservative driving hours and carry communication equipment.</div></details>
+      </div>
+
+      <div class="faq-group" data-cat="transport">
+        <h3>Transportation</h3>
+        <details class="faq-item"><summary>How do we travel between parks?</summary><div class="faq-a">In a private 4x4 safari vehicle with a pop-up roof for game viewing, driven by your guide. Internal flights between parks and to Zanzibar can be added to any itinerary.</div></details>
+        <details class="faq-item"><summary>Are airport transfers included?</summary><div class="faq-a">Yes — our safari and trekking itineraries include arrival and departure transfers at Kilimanjaro International Airport, with your guide meeting you on arrival.</div></details>
+        <details class="faq-item"><summary>Will I have the same guide throughout?</summary><div class="faq-a">On most itineraries, yes — your private guide stays with you for the whole safari. On some combined trips, specialist mountain crews take over for Kilimanjaro.</div></details>
+      </div>
+
+      <div class="faq-group" data-cat="kilimanjaro">
+        <h3>Kilimanjaro</h3>
+        <details class="faq-item"><summary>Which route should I choose?</summary><div class="faq-a">Machame is the most popular — scenic with a strong acclimatisation profile. Marangu offers hut accommodation; Lemosho is the quietest and most beautiful; Rongai is drier; Umbwe is the steepest and most demanding. See our <a href="trek.html">Kilimanjaro page</a> for a full comparison.</div></details>
+        <details class="faq-item"><summary>How fit do I need to be?</summary><div class="faq-a">You don't need to be an athlete, but regular hill-walking fitness helps enormously. The keys are a slow pace, good acclimatisation and determination — read our preparation guide on the <a href="trek.html">Kilimanjaro page</a>.</div></details>
+        <details class="faq-item"><summary>What about altitude sickness?</summary><div class="faq-a">We monitor health twice daily, carry oxygen and plan routes to climb high and sleep low. Mild headache and fatigue are common; our guides are trained to recognise and respond to serious symptoms early.</div></details>
+      </div>
+
+      <div class="faq-group" data-cat="zanzibar">
+        <h3>Zanzibar</h3>
+        <details class="faq-item"><summary>When is the best time to visit Zanzibar?</summary><div class="faq-a">June to October brings dry, sunny days; December to February is hot and equally dry. Short rains fall in November and the long rains in April–May.</div></details>
+        <details class="faq-item"><summary>Can I combine Zanzibar with a safari?</summary><div class="faq-a">Absolutely — direct flights connect the Serengeti, Arusha and Dar es Salaam with Zanzibar. Our 11-day Safari &amp; Zanzibar journey is the most popular combination. See our <a href="zanzibar.html">Zanzibar page</a> for ideas.</div></details>
+        <details class="faq-item"><summary>What should I wear in Stone Town?</summary><div class="faq-a">Dress modestly away from the beach — covered shoulders and knees are appreciated in Stone Town and villages. Beachwear belongs at the resort.</div></details>
+      </div>
+
+      <div class="faq-cta" id="faqEmpty" hidden>
+        <p style="text-align:center;color:var(--grey)">No questions match your search — try a different word, or ask us directly.</p>
+      </div>
+
+      <div class="plan-cta-card">
+        <h3>Still have questions?</h3>
+        <p>Our team in Arusha is happy to help — most enquiries get a reply within one working day.</p>
+        <div class="actions"><button class="btn-gold" data-plan>Ask a Question</button><a class="btn-outline" href="contact.html">Contact Us</a></div>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        const search = document.getElementById('faqSearch');
+        const groups = [...document.querySelectorAll('.faq-group')];
+        const cats = [...document.querySelectorAll('.faq-cat')];
+        const empty = document.getElementById('faqEmpty');
+        let cat = 'all';
+        function apply() {
+          const q = (search.value || '').trim().toLowerCase();
+          let visible = 0;
+          groups.forEach((g) => {
+            const catOk = cat === 'all' || g.dataset.cat === cat;
+            let groupVisible = 0;
+            g.querySelectorAll('.faq-item').forEach((item) => {
+              const match = catOk && (!q || item.textContent.toLowerCase().includes(q));
+              item.hidden = !match;
+              if (match) groupVisible++;
+            });
+            g.hidden = groupVisible === 0;
+            visible += groupVisible;
+          });
+          empty.hidden = visible > 0;
+        }
+        cats.forEach((c) => c.addEventListener('click', () => {
+          cats.forEach((x) => x.classList.remove('active'));
+          c.classList.add('active');
+          cat = c.dataset.cat;
+          apply();
+        }));
+        search.addEventListener('input', apply);
+        document.getElementById('faqSearchBtn').addEventListener('click', apply);
+      })();
+    </script>
   </body>
 </html>
