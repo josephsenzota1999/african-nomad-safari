@@ -211,7 +211,7 @@
         const unique = [...new Set(stops)];
         $(".itinerary-section")?.insertAdjacentHTML(
           "beforebegin",
-          `<details class="route"><summary>Route map · ${unique.length} stops</summary><svg viewBox="0 0 480 310" role="img" aria-label="Schematic itinerary route"><path fill="#e9e0d1" d="M480 125L385 236L365 310H480Z"/><polyline fill="none" stroke="#b99555" stroke-width="2" stroke-dasharray="5 4" points="${stops.map(([, x, y]) => `${x},${y}`).join(" ")}"/>${unique.map(([name, x, y]) => `<circle cx="${x}" cy="${y}" r="6" fill="#183d32"/><text x="${x}" y="${y - 12}" text-anchor="middle">${name}</text>`).join("")}</svg><p>${stops.map(([n]) => n).join(" → ")} · Not to scale</p></details>`,
+          `<details class="route"><summary>Route map · ${unique.length} stops</summary><svg viewBox="0 0 480 310" role="img" aria-label="Schematic itinerary route"><path fill="#e9e0d1" d="M480 125L385 236L365 310H480Z"/><polyline fill="none" stroke="#b99555" stroke-width="2" stroke-dasharray="5 4" points="${stops.map(([, x, y]) => `${x},${y}`).join(" ")}"/>${unique.map(([name, x, y]) => `<circle cx="${x}" cy="${y}" r="6" fill="#6d7667"/><text x="${x}" y="${y - 12}" text-anchor="middle">${name}</text>`).join("")}</svg><p>${stops.map(([n]) => n).join(" → ")} · Not to scale</p></details>`,
         );
       }
       $(".detail-grid")?.parentElement.insertAdjacentHTML("afterend", faq);

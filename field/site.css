@@ -1,15 +1,17 @@
 /* =============================================================
    WILD AFRICAN NOMAD — Premium design system
-   Forest Green #183D32 · Charcoal #202722 · Savannah Gold #B99555
+   Logo Sage #6D7667 (brand green) · Charcoal #202722 · Savannah Gold #B99555
    Warm Ivory #FAF8F3 · Sand #E9E0D1 · Muted Grey #777B75
-   Type: Cormorant Garamond (display) · Inter (UI/body)
+   Type: Playfair Display (display, logo match) · Inter (UI/body)
    ============================================================= */
 
 /* ---------- Fonts (self-hosted) ---------- */
-@font-face{font-family:"Cormorant Garamond";src:url(cormorant-garamond-latin-500-normal.woff2) format("woff2");font-weight:500;font-style:normal;font-display:swap}
-@font-face{font-family:"Cormorant Garamond";src:url(cormorant-garamond-latin-500-italic.woff2) format("woff2");font-weight:500;font-style:italic;font-display:swap}
-@font-face{font-family:"Cormorant Garamond";src:url(cormorant-garamond-latin-600-normal.woff2) format("woff2");font-weight:600;font-style:normal;font-display:swap}
-@font-face{font-family:"Cormorant Garamond";src:url(cormorant-garamond-latin-600-italic.woff2) format("woff2");font-weight:600;font-style:italic;font-display:swap}
+@font-face{font-family:"Playfair Display";src:url(playfair-display-latin-400-normal.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Playfair Display";src:url(playfair-display-latin-500-normal.woff2) format("woff2");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"Playfair Display";src:url(playfair-display-latin-500-italic.woff2) format("woff2");font-weight:500;font-style:italic;font-display:swap}
+@font-face{font-family:"Playfair Display";src:url(playfair-display-latin-600-normal.woff2) format("woff2");font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:"Playfair Display";src:url(playfair-display-latin-600-italic.woff2) format("woff2");font-weight:600;font-style:italic;font-display:swap}
+@font-face{font-family:"Playfair Display";src:url(playfair-display-latin-700-normal.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap}
 @font-face{font-family:Inter;src:url(inter-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:Inter;src:url(inter-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
 @font-face{font-family:Inter;src:url(inter-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
@@ -17,8 +19,8 @@
 
 /* ---------- Tokens ---------- */
 :root{
-  --green:#183d32;
-  --green-2:#22503f;
+  --green:#6d7667;
+  --green-2:#565e52;
   --charcoal:#202722;
   --gold:#b99555;
   --gold-2:#a17f43;
@@ -28,7 +30,7 @@
   --grey:#777b75;
   --line:#e6ddd0;
 
-  --font-serif:"Cormorant Garamond",Georgia,serif;
+  --font-serif:"Playfair Display",Georgia,serif;
   --font-sans:Inter,Arial,sans-serif;
 
   --container:1280px;
@@ -44,10 +46,10 @@
   --ease:cubic-bezier(.22,.61,.36,1);
 
   /* legacy token remap (index.css / redesign.css variables) */
-  --logo-sage:#777b75;
-  --logo-dark-green:#183d32;
+  --logo-sage:#565e52;
+  --logo-dark-green:#6d7667;
   --logo-light-green:#f2efe8;
-  --logo-accent-green:#2c4a3c;
+  --logo-accent-green:#565e52;
   --color-sand:#e9e0d1;
   --color-sand-light:#f4f0e7;
   --color-yellow:#b99555;
@@ -60,11 +62,11 @@
   --ink-soft:#4b5249;
   --muted:#777b75;
   --paper:#faf8f3;
-  --forest:#183d32;
-  --forest-2:#22503f;
+  --forest:#6d7667;
+  --forest-2:#565e52;
   --accent:#b99555;
   --accent-soft:#f4ecdd;
-  --font-display:"Cormorant Garamond",Georgia,serif;
+  --font-display:"Playfair Display",Georgia,serif;
   --border-radius:6px;
   --radius:6px;
   scroll-padding-top:calc(var(--mast-h) + 24px);
@@ -1307,3 +1309,7 @@ body{overflow-x:hidden}
   .planner-grid,.tag-row,.faq-cats .chips{grid-template-columns:1fr}
   .nav-cta .btn{padding:12px 18px;font-size:12px}
 }
+
+/* logo-matched display weights (Playfair) */
+.cinema h1,.cover h1,.page-banner h1,.detail-hero h1,.destination-hero h1,.ts-jumbotron h1,.blog-detail-title{font-weight:700}
+.collection-hero h2,.story-band h2,.plan-band h2,.section-header h2,.faq-wrap h2,.coast-card h3{font-weight:600}
