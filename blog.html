@@ -312,6 +312,7 @@
       }
     }
   </style>  <style>.site-whatsapp-link{position:fixed;right:22px;bottom:22px;z-index:9999;display:inline-flex;align-items:center;gap:8px;padding:12px 16px;border-radius:999px;background:#25d366;color:#fff;font:700 14px/1 Arial,sans-serif;text-decoration:none;box-shadow:0 5px 18px rgba(0,0,0,.22);transition:transform .2s ease,box-shadow .2s ease}.site-whatsapp-link:hover{transform:translateY(-3px);box-shadow:0 8px 22px rgba(0,0,0,.28)}.site-whatsapp-link svg{width:22px;height:22px;fill:currentColor}.site-whatsapp-link span{white-space:nowrap}@media(max-width:480px){.site-whatsapp-link{right:14px;bottom:14px;padding:12px;border-radius:50%}.site-whatsapp-link span{display:none}}</style>
+<link rel="stylesheet" href="field/site.css"><script src="field/guides.js"></script><script defer src="field/content.js"></script><script defer src="field/site.js"></script>
 </head>
 <body>
 
@@ -520,8 +521,8 @@
         
         // Try to fetch from API first (when server is running)
         try {
-          const response = await fetch('http://localhost:3000/api/blogs');
-          if (response.ok) {
+          const response = await fetch('/api/blogs');
+          if (!response.ok) throw new Error("Journal unavailable"); {
             const data = await response.json();
             allBlogs = data.data;
             displayBlogs(allBlogs);
@@ -611,70 +612,6 @@
     }
 
     // Demo blogs data (shows when server is not running)
-    function getDemoBlogs() {
-      return [
-        {
-          slug: 'serengeti-migration',
-          title: "Witnessing the Great Wildebeest Migration",
-          createdAt: "2024-01-15",
-          category: "Safari",
-          destinations: "Serengeti, Tanzania",
-          intro: "Experience one of nature's greatest spectacles as millions of wildebeest cross the Serengeti plains...",
-          author: "Safari Guides",
-          readTime: 7
-        },
-        {
-          slug: 'zanzibar-escape',
-          title: "The Perfect Island Escape - Zanzibar",
-          createdAt: "2024-01-10",
-          category: "Honeymoon",
-          destinations: "Zanzibar",
-          intro: "Discover the white-sand beaches and cultural treasures of this tropical paradise...",
-          author: "Travel Writers",
-          readTime: 6
-        },
-        {
-          slug: 'kilimanjaro-guide',
-          title: "Climbing Kilimanjaro: The Ultimate Guide",
-          createdAt: "2024-01-05",
-          category: "Trekking",
-          destinations: "Kilimanjaro, Tanzania",
-          intro: "Everything you need to know about climbing Africa's highest peak...",
-          author: "Adventure Team",
-          readTime: 8
-        },
-        {
-          slug: 'safari-packing',
-          title: "Ultimate Safari Packing List",
-          createdAt: "2024-01-02",
-          category: "Destination",
-          destinations: "Tanzania & Kenya",
-          intro: "Pack smart for your African safari adventure with our expert packing guide...",
-          author: "Destination Experts",
-          readTime: 5
-        },
-        {
-          slug: 'ngorongoro-crater',
-          title: "Ngorongoro Crater: Nature's Amphitheater",
-          createdAt: "2023-12-28",
-          category: "Safari",
-          destinations: "Ngorongoro Crater, Tanzania",
-          intro: "Descend into the world's largest intact volcanic crater and discover incredible wildlife...",
-          author: "Safari Guides",
-          readTime: 6
-        },
-        {
-          slug: 'honeymoon-safari',
-          title: "Planning Your Honeymoon Safari",
-          createdAt: "2023-12-20",
-          category: "Honeymoon",
-          destinations: "Tanzania & Zanzibar",
-          intro: "Create the perfect romantic African adventure with our honeymoon safari guide...",
-          author: "Romance Specialists",
-          readTime: 8
-        }
-      ];
-    }
 
     // Newsletter signup
     function handleNewsletter(e) {

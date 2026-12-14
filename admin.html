@@ -44,6 +44,10 @@
     </section>
 
     <section id="admin-panel" class="hidden">
+      <details><summary>Safari enquiries &amp; newsletter requests · latest 100</summary>
+        <button type="button" id="inbox-load">Load requests</button>
+        <div id="inbox"></div>
+      </details>
       <div class="panel">
         <h2 id="form-heading">Publish an article</h2>
         <form id="post-form">
@@ -88,6 +92,21 @@
       return data;
     }
 
+    document.getElementById('inbox-load').onclick = async () => {
+      const inbox = document.getElementById('inbox');
+      inbox.textContent = 'Loading…';
+      try {
+        const {data} = await request('/api/requests');
+        inbox.textContent = data.length ? '' : 'No requests yet.';
+        for (const item of data) {
+          const entry = document.createElement('p');
+          entry.style.whiteSpace = 'pre-wrap';
+          entry.textContent = `${item.kind} · ${new Date(item.createdAt).toLocaleString()}\n` +
+            Object.entries(item.details).map(([k,v])=>`${k}: ${v}`).join('\n');
+          inbox.append(entry);
+        }
+      } catch (error) { inbox.textContent = error.message; }
+    };
     function showAdmin() { loginPanel.classList.add('hidden'); adminPanel.classList.remove('hidden'); logout.classList.remove('hidden'); loadPosts(); }
     function showMessage(text, error = false) { message.textContent = text; message.style.color = error ? '#8d3021' : '#444b3f'; }
     function resetForm() { postForm.reset(); postForm.author.value = 'African Nomad Safari'; postForm.readTime.value = 5; editingSlug = null; editingImages = []; document.getElementById('current-images').textContent = ''; document.getElementById('form-heading').textContent = 'Publish an article'; postForm.querySelector('button[type="submit"]').textContent = 'Publish article'; cancelEdit.classList.add('hidden'); }
